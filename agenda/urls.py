@@ -2,6 +2,11 @@ from django.urls import path
 from . import views
 
 urlpatterns = [
-    
-    path('inicio/', views.inicio , name="inicio")
+    path('inicio/', views.inicio, name="inicio"),
+
+    path('compromissos/', views.lista, name="lista"),
+    path('compromissos/<str:tipo>/novo/', views.criar, name="criar"),
+    path('compromissos/<str:tipo>/<int:pk>/editar/', views.editar, name="editar"),
+    path('compromissos/<str:tipo>/<int:pk>/excluir/', views.excluir, name="excluir"),
+    path('tarefas/<int:pk>/concluir/', views.concluir, name="concluir"),
 ]

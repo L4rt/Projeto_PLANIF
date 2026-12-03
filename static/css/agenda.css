@@ -1,0 +1,38 @@
+.comp { max-width: 980px; }
+.comp--form { max-width: 560px; }
+.comp h1 { margin: 0 0 12px; }
+.comp h2 { margin: 28px 0 10px; }
+.comp__topo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.comp__acoes { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.btn { display: inline-block; padding: .6rem 1.1rem; border: 0; border-radius: 999px; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }
+.btn--principal { background: var(--verde-marca); color: #fff; }
+.btn--principal:hover { background: var(--verde-check); }
+.btn--neutro { background: #eef0f2; color: var(--texto); }
+.btn--perigo { background: var(--vermelho); color: #fff; }
+
+.msg { margin: 14px 0; padding: 10px 12px; border-radius: 8px; }
+.msg--ok { background: #e8f5e9; color: #2e7d32; }
+.vazio { color: #666; }
+
+.tabela { width: 100%; border-collapse: collapse; }
+.tabela th, .tabela td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--borda); }
+.tabela th { background: var(--verde-sidebar-topo); }
+.tabela__acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.tabela__acoes form { margin: 0; }
+.tabela__acoes a, .tabela__acoes button { font: inherit; color: #1b6e1a; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
+
+.formulario .campo { margin-bottom: 14px; display: flex; flex-direction: column; gap: 4px; }
+.formulario label { font-weight: 600; }
+.formulario input, .formulario select, .formulario textarea { padding: .6rem .7rem; border: 1px solid #c8ccd2; border-radius: 8px; font: inherit; }
+.formulario input:focus, .formulario select:focus, .formulario textarea:focus { outline: 2px solid var(--verde-marca); }
+.formulario__acoes { display: flex; gap: 10px; justify-content: flex-end; margin-top: 18px; }
+.erro { color: var(--vermelho); font-size: .9rem; }
+
+/* Celular: a tabela vira uma lista de cartões */
+@media (max-width: 700px) {
+  .tabela thead { display: none; }
+  .tabela tr { display: block; margin-bottom: 12px; border: 1px solid var(--borda); border-radius: 8px; }
+  .tabela td { display: flex; justify-content: space-between; gap: 12px; border-bottom: 0; }
+  .tabela td[data-rotulo]::before { content: attr(data-rotulo); font-weight: 600; }
+}
