@@ -24,7 +24,7 @@
                 {% endif %}
             {% if erro %}<p class="msg msg--erro" role="alert">{{ erro }}</p>{% endif %}
 
-            <form class="login-form" method="post" action="" novalidate>
+            <form id="login-form" class="login-form" method="post" action="" novalidate>
                 {% csrf_token %}
 
                 <div class="field">
