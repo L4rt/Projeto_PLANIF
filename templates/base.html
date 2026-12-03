@@ -99,27 +99,21 @@
       <section class="sidebar__section" aria-labelledby="titulo-tarefas">
         <h2 class="sidebar__title" id="titulo-tarefas">Tarefas pendentes</h2>
         <ul class="sidebar__list">
+          {% for t in tarefas_pendentes %}
           <li>
-            <label class="check check--task">
-              <input type="checkbox">
-              <span class="check__box" aria-hidden="true"></span>
-              <span class="check__text">Relatório de Física</span>
-            </label>
+            <form method="post" action="{% url 'concluir' t.pk %}">
+              {% csrf_token %}
+              <label class="check check--task">
+                <input type="checkbox" onchange="this.form.submit()">
+                <span class="check__box" aria-hidden="true"></span>
+                <span class="check__text">{{ t.titulo }}</span>
+              </label>
+            </form>
           </li>
-          <li>
-            <label class="check check--task">
-              <input type="checkbox" checked>
-              <span class="check__box" aria-hidden="true"></span>
-              <span class="check__text">Lista de Exercícios: Banco de Dados</span>
-            </label>
-          </li>
-          <li>
-            <label class="check check--task">
-              <input type="checkbox">
-              <span class="check__box" aria-hidden="true"></span>
-              <span class="check__text">Lista: Programação para Internet</span>
-            </label>
-          </li>
+          {% empty %}
+          <li>Nenhuma tarefa pendente.</li>
+          {% endfor %}
+          <li><a class="sidebar__add" href="{% url 'lista' %}">Ver todos os compromissos</a></li>
         </ul>
       </section>
 
