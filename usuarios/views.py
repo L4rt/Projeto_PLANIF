@@ -1,4 +1,5 @@
 from django.contrib import messages
+from django.contrib.auth import authenticate, login as auth_login
 from django.shortcuts import redirect, render
 
 from notificacoes.models import ConfiguracaoNotificacao
@@ -12,7 +13,22 @@ def usuarios(request):
     return render (request, 'usuarios/usuario.html')
 
 def login(request):
-    return render(request, 'usuarios/login.html')
+    erro = ''
+    email = ''
+    if request.method == 'POST':
+        email = request.POST.get('email', '').strip().lower()
+        senha = request.POST.get('password', '')
+        if not email or not senha:
+            erro = 'Informe e-mail e senha.'
+        else:
+            usuario = authenticate(request, username=email, password=senha)
+            if usuario is None:
+                erro = 'E-mail ou senha incorretos.'
+            else:
+                auth_login(request, usuario)
+                return redirect('inicio')
+
+    return render(request, 'usuarios/login.html', {'erro': erro, 'email': email})
 
 def cadastro(request):
     if request.method == 'POST':

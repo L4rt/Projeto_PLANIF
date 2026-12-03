@@ -19,6 +19,11 @@
                 <p class="brand__tagline">Sua agenda acadêmica em um só lugar</p>
             </header>
 
+            {% if messages %}
+            {% for m in messages %}<p class="msg msg--ok" role="status">{{ m }}</p>{% endfor %}
+                {% endif %}
+            {% if erro %}<p class="msg msg--erro" role="alert">{{ erro }}</p>{% endif %}
+
             <form class="login-form" method="post" action="" novalidate>
                 {% csrf_token %}
 
@@ -30,7 +35,7 @@
                             <path d="M3 7l9 6 9-6"></path>
                         </svg>
                         <input type="email" id="email" name="email" class="field__input"
-                               placeholder="Digite seu e-mail" autocomplete="email" required>
+                               placeholder="Digite seu e-mail" autocomplete="email" value="{{ email }}" required>
                     </div>
                     <span class="field__error" id="email-error" role="alert"></span>
                 </div>
@@ -59,10 +64,10 @@
 
                 <a href="#" class="link link--small">Esqueceu minha senha</a>
 
-                <!-- <a href="{% url 'inicio' %}"><button class="btn-primary">Entrar</button></a> Ver o botão dentro do formulario para enviar os dados futuramente....-->
-                <!-- <a href="{% url 'inicio' %}"><button type="submit" class="btn-primary">Entrar</button></a> -->
+                <button type="submit" class="btn-primary">Entrar</button>
+                
             </form>
-            <a href="{% url 'inicio' %}"><button class="btn-primary">Entrar</button></a>
+            
 
             <p class="signup">
                 Não tem uma conta?

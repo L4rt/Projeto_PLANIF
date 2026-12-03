@@ -219,6 +219,10 @@ body::after {
     color: var(--texto-suave);
 }
 
+.msg { margin: 0 0 14px; padding: 10px 12px; border-radius: 8px; font-size: .9rem; }
+.msg--erro { background: #fdecea; color: var(--erro); }
+.msg--ok { background: #e8f5e9; color: var(--verde-escuro); }
+
 /* Responsivo */
 @media (max-width: 640px) {
     .login-card { padding: 36px 24px 44px; }
