@@ -1,5 +1,8 @@
+from django.contrib.auth import authenticate, login as auth_login, logout as auth_logout
+from django.contrib.auth.decorators import login_required
+from django.views.decorators.http import require_POST
+
 from django.contrib import messages
-from django.contrib.auth import authenticate, login as auth_login
 from django.shortcuts import redirect, render
 
 from notificacoes.models import ConfiguracaoNotificacao
@@ -9,6 +12,7 @@ from .models import ConfiguracaoUsuario
 
 
 # Create your views here.
+@login_required
 def usuarios(request):
     return render (request, 'usuarios/usuario.html')
 
@@ -44,3 +48,8 @@ def cadastro(request):
         form = CadastroForm()
 
     return render(request, 'usuarios/cadastro.html', {'form': form})
+
+@require_POST
+def logout(request):
+    auth_logout(request)
+    return redirect('login')
