@@ -17,6 +17,8 @@ def usuarios(request):
     return render (request, 'usuarios/usuario.html')
 
 def login(request):
+    if request.user.is_authenticated:
+        return redirect('inicio')
     erro = ''
     email = ''
     if request.method == 'POST':
@@ -35,6 +37,8 @@ def login(request):
     return render(request, 'usuarios/login.html', {'erro': erro, 'email': email})
 
 def cadastro(request):
+    if request.user.is_authenticated:
+        return redirect('inicio')
     if request.method == 'POST':
         form = CadastroForm(request.POST)
         if form.is_valid():

@@ -7,5 +7,3 @@ def tarefas_pendentes(request):
         return {}
     pendentes = Tarefa.objects.filter(usuario=request.user, concluida=False)[:8]
     return {'tarefas_pendentes': pendentes}
-
-# Barra lateral ativa

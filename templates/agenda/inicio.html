@@ -8,6 +8,8 @@
 {% endblock %}
 
 {% block content %}
+{{ compromissos|json_script:"dados-compromissos" }}
+
 <section class="cal" aria-labelledby="calTitulo">
 
   <!-- ===== TOPO: título, navegação e botão de novo item ===== -->
@@ -41,7 +43,8 @@
         </div>
       </div>
 
-      <button class="btn-novo" id="btnNovo" type="button">+ Novo Evento ou Tarefa</button>
+      <a class="btn-novo" id="btnNovo" href="{% url 'criar' 'evento' %}">+ Novo Evento</a>
+      <a class="btn-novo" href="{% url 'criar' 'tarefa' %}">+ Nova Tarefa</a>
     </div>
   </header>
 

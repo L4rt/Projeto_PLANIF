@@ -7,6 +7,9 @@ from django.views.decorators.http import require_POST
 from .forms import EventoForm, TarefaForm
 from .models import Evento, Tarefa
 
+from datetime import time
+from django.urls import reverse
+
 # Liga o "tipo" que vem na URL ao model, ao formulário e ao nome exibido
 TIPOS = {
     'evento': (Evento, EventoForm, 'evento'),
@@ -20,9 +23,34 @@ def _tipo(tipo):
     return TIPOS[tipo]
 
 
+# Horários de início das aulas, usados nas linhas da grade
+HORARIOS = [time(7, 0), time(8, 50), time(10, 30), time(12, 0),
+            time(13, 0), time(14, 50), time(16, 30)]
+
+
+def _slot(horario):
+    """Em qual linha da grade o horário cai (a última aula que já começou)."""
+    slot = 0
+    for i, inicio in enumerate(HORARIOS):
+        if horario >= inicio:
+            slot = i
+    return slot
+
+
 @login_required
 def inicio(request):
-    return render(request, 'agenda/inicio.html')
+    itens = []
+    for tipo, modelo in (('evento', Evento), ('tarefa', Tarefa)):
+        for obj in modelo.objects.filter(usuario=request.user):
+            itens.append({
+                'id': obj.pk,
+                'titulo': obj.titulo,
+                'tipo': tipo,
+                'data': obj.data.isoformat(),
+                'slot': _slot(obj.horario),
+                'url': reverse('editar', args=[tipo, obj.pk]),
+            })
+    return render(request, 'agenda/inicio.html', {'compromissos': itens})
 
 
 @login_required
@@ -38,7 +66,8 @@ def lista(request):
 @login_required
 def criar(request, tipo):
     modelo, formulario, nome = _tipo(tipo)
-    form = formulario(request.POST or None)
+    inicial = {c: request.GET[c] for c in ('data', 'horario') if c in request.GET}
+    form = formulario(request.POST or None, initial=inicial)
     if form.is_valid():
         obj = form.save(commit=False)
         obj.usuario = request.user          # dono = usuário logado

@@ -561,3 +561,5 @@
     grid-template-columns: 1fr;
   }
 }
+
+a.btn-novo { display: inline-block; text-decoration: none; }

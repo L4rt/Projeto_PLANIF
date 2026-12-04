@@ -117,18 +117,12 @@
     }];
   }
 
-  function carregarEventos() {
+    function carregarEventos() {
+    var dados = document.getElementById("dados-compromissos");
     try {
-      var bruto = window.localStorage.getItem(CHAVE_STORAGE);
-      if (bruto === null) {
-        var inicial = CARREGAR_EXEMPLO ? criarExemplo() : [];
-        window.localStorage.setItem(CHAVE_STORAGE, JSON.stringify(inicial));
-        return inicial;
-      }
-      var lista = JSON.parse(bruto);
-      return Array.isArray(lista) ? lista : [];
+      return JSON.parse(dados.textContent);
     } catch (erro) {
-      return CARREGAR_EXEMPLO ? criarExemplo() : [];
+      return [];
     }
   }
 
@@ -209,7 +203,7 @@
     b.title = ev.titulo + " (" + HORARIOS[ev.slot] + ")";
     b.addEventListener("click", function (e) {
       e.stopPropagation();
-      abrirModal(ev);
+      window.location.href = ev.url;
     });
     return b;
   }
@@ -255,7 +249,8 @@
         });
 
         celula.addEventListener("click", function () {
-          abrirModal(null, { data: paraChave(d), slot: slot });
+            window.location.href = btnNovo.getAttribute("href") +
+            "?data=" + paraChave(d) + "&horario=" + ("0" + INICIOS[slot]).slice(-5);
         });
         elGrade.appendChild(celula);
       });
@@ -400,7 +395,6 @@
     campoTitulo.focus();
   }
 
-  btnNovo.addEventListener("click", function () { abrirModal(null); });
   btnCancelar.addEventListener("click", fecharDialogo);
 
   // clicar no fundo escuro fecha a janela
