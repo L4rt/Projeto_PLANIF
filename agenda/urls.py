@@ -9,4 +9,5 @@ urlpatterns = [
     path('compromissos/<str:tipo>/<int:pk>/editar/', views.editar, name="editar"),
     path('compromissos/<str:tipo>/<int:pk>/excluir/', views.excluir, name="excluir"),
     path('tarefas/<int:pk>/concluir/', views.concluir, name="concluir"),
+    path('calendarios/novo/', views.novo_calendario, name="novo_calendario"),
 ]

@@ -301,6 +301,16 @@ ul {
   outline-offset: 2px;
 }
 
+.calendario-item {
+  display: block;
+  padding: 6px 10px;
+  border-radius: 8px;
+  color: inherit;
+  text-decoration: none;
+}
+.calendario-item:hover { background: rgba(0, 0, 0, 0.06); }
+.calendario-item.is-ativo { font-weight: 700; background: rgba(0, 0, 0, 0.1); }
+
 /* ---------- Conteúdo principal ---------- */
 .main {
   flex: 1 1 auto;

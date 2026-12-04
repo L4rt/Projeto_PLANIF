@@ -1,6 +1,6 @@
 from django import forms
 
-from .models import Evento, Tarefa
+from .models import Evento, Tarefa, Calendario
 
 CAMPOS = ['titulo', 'descricao', 'data', 'horario', 'prioridade']
 
@@ -23,3 +23,18 @@ class TarefaForm(forms.ModelForm):
         model = Tarefa
         fields = CAMPOS
         widgets = WIDGETS
+
+class CalendarioForm(forms.ModelForm):
+    class Meta:
+        model = Calendario
+        fields = ['nome']
+
+    def __init__(self, *args, usuario=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.usuario = usuario
+
+    def clean_nome(self):
+        nome = self.cleaned_data['nome'].strip()
+        if Calendario.objects.filter(usuario=self.usuario, nome__iexact=nome).exists():
+            raise forms.ValidationError('Você já tem um calendário com esse nome.')
+        return nome

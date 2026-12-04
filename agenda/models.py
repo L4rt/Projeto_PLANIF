@@ -2,6 +2,24 @@ from django.conf import settings
 from django.db import models
 from django.utils import timezone
 
+class Calendario(models.Model):
+    usuario = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name='calendarios',
+    )
+    nome = models.CharField(max_length=40)
+
+    class Meta:
+        ordering = ['id']
+        constraints = [
+            models.UniqueConstraint(fields=['usuario', 'nome'],
+                                    name='calendario_unico_por_usuario'),
+        ]
+
+    def __str__(self):
+        return self.nome
+
 class Compromisso(models.Model):
 
     class Prioridade(models.TextChoices):
@@ -15,6 +33,13 @@ class Compromisso(models.Model):
         on_delete=models.CASCADE,
         related_name='compromissos',
     )
+
+    calendario = models.ForeignKey(
+        Calendario,
+        on_delete=models.CASCADE,
+        related_name='compromissos',
+        null=True, blank=True,   # null só para não quebrar os dados que já existem
+    )    
 
     # RN02: título, data e horário são obrigatórios
     titulo = models.CharField(max_length=60)

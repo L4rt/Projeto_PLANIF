@@ -7,8 +7,14 @@ from django.views.decorators.http import require_POST
 from .forms import EventoForm, TarefaForm
 from .models import Evento, Tarefa
 
+from .forms import CalendarioForm
+from .utils import calendario_ativo
+
 from datetime import time
 from django.urls import reverse
+
+
+
 
 # Liga o "tipo" que vem na URL ao model, ao formulário e ao nome exibido
 TIPOS = {
@@ -40,8 +46,13 @@ def _slot(horario):
 @login_required
 def inicio(request):
     itens = []
+    cal = calendario_ativo(request)
+
     for tipo, modelo in (('evento', Evento), ('tarefa', Tarefa)):
-        for obj in modelo.objects.filter(usuario=request.user):
+        for obj in modelo.objects.filter(
+            usuario=request.user,
+            calendario=cal
+        ):
             itens.append({
                 'id': obj.pk,
                 'titulo': obj.titulo,
@@ -50,18 +61,27 @@ def inicio(request):
                 'slot': _slot(obj.horario),
                 'url': reverse('editar', args=[tipo, obj.pk]),
             })
+
     return render(request, 'agenda/inicio.html', {'compromissos': itens})
 
 
 @login_required
 def lista(request):
     # RN01: cada usuário vê apenas os seus compromissos
-    contexto = {
-        'eventos': Evento.objects.filter(usuario=request.user),
-        'tarefas': Tarefa.objects.filter(usuario=request.user),
-    }
-    return render(request, 'agenda/lista.html', contexto)
+    cal = calendario_ativo(request)
 
+    contexto = {
+        'eventos': Evento.objects.filter(
+            usuario=request.user,
+            calendario=cal
+        ),
+        'tarefas': Tarefa.objects.filter(
+            usuario=request.user,
+            calendario=cal
+        ),
+    }
+
+    return render(request, 'agenda/lista.html', contexto)
 
 @login_required
 def criar(request, tipo):
@@ -70,7 +90,8 @@ def criar(request, tipo):
     form = formulario(request.POST or None, initial=inicial)
     if form.is_valid():
         obj = form.save(commit=False)
-        obj.usuario = request.user          # dono = usuário logado
+        obj.usuario = request.user                  # dono = usuário logado
+        obj.calendario = calendario_ativo(request)  # fica no calendário aberto
         obj.save()
         messages.success(request, f'Novo {nome} salvo.')
         return redirect('lista')
@@ -109,3 +130,16 @@ def concluir(request, pk):
     else:
         tarefa.concluir()
     return redirect('lista')
+
+@login_required
+def novo_calendario(request):
+    form = CalendarioForm(request.POST or None, usuario=request.user)
+    if form.is_valid():
+        cal = form.save(commit=False)
+        cal.usuario = request.user
+        cal.save()
+        request.session['calendario_ativo'] = cal.pk   # já abre o novo calendário
+        messages.success(request, 'Calendário criado.')
+        return redirect('inicio')
+    return render(request, 'agenda/form.html',
+                  {'form': form, 'titulo': 'Novo calendário'})
