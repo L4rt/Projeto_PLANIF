@@ -36,3 +36,24 @@
   .tabela td { display: flex; justify-content: space-between; gap: 12px; border-bottom: 0; }
   .tabela td[data-rotulo]::before { content: attr(data-rotulo); font-weight: 600; }
 }
+
+.msg--aviso {
+    margin: 16px 0;
+    padding: 12px;
+    border-radius: 8px;
+    background: #fff3cd;
+    color: #664d03;
+    border: 1px solid #ffecb5;
+}
+
+
+/* Botão de cancelar no modo escuro */
+html[data-tema="escuro"] .btn--neutro {
+    background: #344b3a;
+    color: #ffffff;
+    border: 1px solid #526b57;
+}
+
+html[data-tema="escuro"] .btn--neutro:hover {
+    background: #405c47;
+}

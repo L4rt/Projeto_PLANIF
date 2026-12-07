@@ -5,7 +5,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 
 from .forms import EventoForm, TarefaForm
-from .models import Evento, Tarefa
+from .models import Calendario, Evento, Tarefa
 
 from .forms import CalendarioForm
 from .utils import calendario_ativo
@@ -143,3 +143,64 @@ def novo_calendario(request):
         return redirect('inicio')
     return render(request, 'agenda/form.html',
                   {'form': form, 'titulo': 'Novo calendário'})
+    
+@login_required
+def excluir_calendario(request, pk):
+    calendario = get_object_or_404(
+        Calendario,
+        pk=pk,
+        usuario=request.user
+    )
+
+    # Impede excluir o último calendário
+    quantidade_calendarios = Calendario.objects.filter(
+        usuario=request.user
+    ).count()
+
+    if quantidade_calendarios <= 1:
+        messages.error(
+            request,
+            'Você precisa manter pelo menos um calendário.'
+        )
+        return redirect('inicio')
+
+    # Conta os compromissos que serão excluídos
+    quantidade_eventos = Evento.objects.filter(
+        usuario=request.user,
+        calendario=calendario
+    ).count()
+
+    quantidade_tarefas = Tarefa.objects.filter(
+        usuario=request.user,
+        calendario=calendario
+    ).count()
+
+    if request.method == 'POST':
+        nome = calendario.nome
+
+        # Exclui o calendário e seus compromissos relacionados
+        calendario.delete()
+
+        # Seleciona outro calendário
+        proximo = Calendario.objects.filter(
+            usuario=request.user
+        ).first()
+
+        request.session['calendario_ativo'] = proximo.pk
+
+        messages.success(
+            request,
+            f'Calendário "{nome}" excluído com sucesso.'
+        )
+
+        return redirect('inicio')
+
+    return render(
+        request,
+        'agenda/confirmar_exclusao_calendario.html',
+        {
+            'calendario': calendario,
+            'quantidade_eventos': quantidade_eventos,
+            'quantidade_tarefas': quantidade_tarefas,
+        }
+    )

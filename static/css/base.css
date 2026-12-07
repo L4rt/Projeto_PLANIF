@@ -495,3 +495,36 @@ ul {
     align-self: center;
     margin-bottom: 20px;
 }
+
+
+/* ---------- Exclusão de calendários ---------- */
+
+.calendario-linha {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.calendario-linha .calendario-item {
+    flex: 1;
+    min-width: 0;
+}
+
+.calendario-excluir {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+    color: inherit;
+    opacity: 0.65;
+    transition: background 0.2s, color 0.2s, opacity 0.2s;
+}
+
+.calendario-excluir:hover {
+    color: #fff;
+    background: #c62828;
+    opacity: 1;
+}
