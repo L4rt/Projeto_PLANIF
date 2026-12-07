@@ -11,6 +11,102 @@
   var overlay = document.getElementById("overlay");
   var larguraMobile = window.matchMedia("(max-width: 800px)");
 
+  // ---------- Alternância entre temas ----------
+
+  var botaoTema = document.getElementById("temaToggle");
+  var temaTexto = document.getElementById("temaTexto");
+  var temaIcone = document.getElementById("temaIcone");
+
+  // Atualiza o texto e o ícone conforme o tema ativo
+  function atualizarBotaoTema() {
+
+    var temaAtual = document.documentElement.dataset.tema;
+
+    if (temaAtual === "escuro") {
+
+      temaTexto.textContent = "Modo claro";
+      temaIcone.textContent = "☀️";
+
+      botaoTema.setAttribute("aria-label", "Ativar modo claro");
+      botaoTema.setAttribute("aria-pressed", "true");
+
+    } else {
+
+      temaTexto.textContent = "Modo escuro";
+      temaIcone.textContent = "🌙";
+
+      botaoTema.setAttribute("aria-label", "Ativar modo escuro");
+      botaoTema.setAttribute("aria-pressed", "false");
+
+    }
+  }
+
+  if (botaoTema && temaTexto && temaIcone) {
+
+    // Atualiza o botão assim que a página carrega
+    atualizarBotaoTema();
+
+    botaoTema.addEventListener("click", function () {
+
+      var temaAtual = document.documentElement.dataset.tema;
+
+      var novoTema = temaAtual === "escuro" ? "claro" : "escuro";
+
+      // Aplica o novo tema
+      document.documentElement.dataset.tema = novoTema;
+
+      // Atualiza o botão
+      atualizarBotaoTema();
+
+      // Recupera o token CSRF
+      var csrfElemento = document.querySelector(
+        '#csrfForm input[name="csrfmiddlewaretoken"]'
+      );
+
+      if (!csrfElemento) {
+        console.error("Token CSRF não encontrado.");
+        return;
+      }
+
+      var csrfToken = csrfElemento.value;
+
+      // Envia a preferência para o Django
+      fetch(botaoTema.dataset.url, {
+        method: "POST",
+
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+          "X-CSRFToken": csrfToken
+        },
+
+        body: new URLSearchParams({
+          tema: novoTema
+        }),
+
+        credentials: "same-origin"
+      })
+
+      .then(function (resposta) {
+        if (!resposta.ok) {
+          throw new Error("Não foi possível salvar o tema.");
+        }
+
+        return resposta.json();
+      })
+
+      .then(function (dados) {
+        console.log("Tema salvo:", dados.tema);
+      })
+
+      .catch(function (erro) {
+        console.error("Erro ao salvar o tema:", erro);
+      });
+
+    });
+
+  }
+
+
   if (!botaoMenu || !sidebar || !overlay) {
     return;
   }

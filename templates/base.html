@@ -1,6 +1,6 @@
 {% load static %}
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-br" data-tema="{{ tema_usuario }}">
 
 <head>
   <meta charset="UTF-8">
@@ -42,6 +42,7 @@
     </div>
 
     <div class="topbar__right">
+
       <a class="notifications" href="#" aria-label="Notificações">
         <span class="notifications__label">Notificações</span>
         <svg class="icon" viewBox="0 0 24 24" width="32" height="32" aria-hidden="true">
@@ -111,6 +112,19 @@
         </ul>
       </section>
 
+      
+      <button
+        class="tema-toggle"
+        id="temaToggle"
+        type="button"
+        aria-label="Ativar modo escuro"
+        aria-pressed="false"
+        data-url="{% url 'salvar_tema' %}"
+      >
+        <span class="tema-toggle__icone" id="temaIcone" aria-hidden="true">🌙</span>
+        <span id="temaTexto">Modo escuro</span>
+      </button>
+
     </aside>
 
     <!-- Fundo escuro que aparece atrás do menu no mobile -->
@@ -122,6 +136,10 @@
     </main>
 
   </div>
+
+  <form id="csrfForm" hidden>
+    {% csrf_token %}
+  </form>
 
   <script src="{% static 'js/base.js' %}"></script>
   {% block extra_js %}{% endblock %}

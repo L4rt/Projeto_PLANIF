@@ -44,4 +44,6 @@ criar a pasta static e nela pasta css, js e img.
 Criar o super user para ter acesso aos models e banco de dados para ver se funciona e fazer testes
 Criação do super user(test;12345678)
 
-Colocar no documento que o link do email deve-se apagar o ultimo = que aparecer e utilizar o link completo sem isso.
+Colocar no documento que o link do email deve-se apagar o ultimo = que aparecer e utilizar o link completo sem isso(ver se precisa).
+
+Fazer alterações no modo escuro para dar para ver icones e algmas letras de botões.

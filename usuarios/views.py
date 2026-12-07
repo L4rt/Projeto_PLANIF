@@ -5,6 +5,8 @@ from django.views.decorators.http import require_POST
 from django.contrib import messages
 from django.shortcuts import redirect, render
 
+from django.http import JsonResponse
+
 from notificacoes.models import ConfiguracaoNotificacao
 
 from .forms import CadastroForm
@@ -57,3 +59,31 @@ def cadastro(request):
 def logout(request):
     auth_logout(request)
     return redirect('login')
+
+
+@login_required
+@require_POST
+def salvar_tema(request):
+
+    tema = request.POST.get('tema')
+
+    # Verifica se o tema recebido é válido
+    if tema not in ['claro', 'escuro']:
+        return JsonResponse(
+            {'erro': 'Tema inválido.'},
+            status=400
+        )
+
+    # Busca as configurações do usuário
+    configuracao, criada = ConfiguracaoUsuario.objects.get_or_create(
+        usuario=request.user
+    )
+
+    # Salva o tema escolhido
+    configuracao.tema = tema
+    configuracao.save()
+
+    return JsonResponse({
+        'sucesso': True,
+        'tema': tema
+    })

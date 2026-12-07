@@ -28,4 +28,6 @@ urlpatterns = [
          auth_views.PasswordResetCompleteView.as_view(
              template_name='usuarios/redefinir_senha_concluido.html'),
          name='password_reset_complete'),
+
+    path('tema/salvar/',views.salvar_tema,name='salvar_tema'),
 ]

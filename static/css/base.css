@@ -3,21 +3,46 @@
    Local sugerido no Django: static/css/base.css
    ========================================================= */
 
+
+/* TEMA CLARO */
 :root {
+  color-scheme: light;
+
   --verde-marca: #3cb53a;
   --verde-check: #2fa52d;
   --verde-sidebar-topo: #d9f8d5;
   --verde-sidebar-base: #cdf6c8;
   --vermelho: #e00000;
+
   --texto: #222222;
   --fundo: #ffffff;
   --borda: #e4e4e4;
+  --superficie: #f5f5f5;
+  --texto-secundario: #555555;
 
   --altura-topbar: 76px;
   --largura-sidebar: 300px;
 
   --fonte: "Open Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 }
+
+/* TEMA ESCURO */
+:root[data-tema="escuro"] {
+  color-scheme: dark;
+
+  --verde-marca: #3cb53a;
+  --verde-check: #2fa52d;
+  --verde-sidebar-topo: #203a20;
+  --verde-sidebar-base: #182d18;
+  --vermelho: #ff5555;
+
+  --texto: #eeeeee;
+  --fundo: #181e1a;
+  --borda: #383838;
+  --superficie: #252525;
+  --texto-secundario: #bbbbbb;
+}
+
 
 *,
 *::before,
@@ -418,3 +443,55 @@ ul {
 .logout { display: flex; align-items: center; gap: 10px; margin: 0; }
 .logout__nome { font-weight: 600; font-size: .9rem; }
 .logout__btn { font: inherit; font-weight: 600; cursor: pointer; padding: 6px 14px; border-radius: 8px; border: 2px solid currentColor; background: transparent; color: inherit; }
+
+
+/* ---------- Botão de alternância de tema ---------- */
+
+#temaToggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 10px 16px;
+    min-height: 38px;
+
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+
+    background: var(--fundo);
+    color: var(--texto);
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+#temaToggle:hover {
+    filter: brightness(0.92);
+}
+
+#temaToggle:focus-visible {
+    outline: 2px solid var(--verde-marca);
+    outline-offset: 3px;
+}
+
+#temaToggle .tema-toggle__icone {
+    font-size: 16px;
+}
+
+
+/* Posicionamento do botão de tema na barra lateral */
+.sidebar {
+    display: flex;
+    flex-direction: column;
+}
+
+#temaToggle {
+    margin-top: auto;
+    align-self: center;
+    margin-bottom: 20px;
+}

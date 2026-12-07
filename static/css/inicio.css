@@ -563,3 +563,217 @@
 }
 
 a.btn-novo { display: inline-block; text-decoration: none; }
+
+
+/* =========================================================
+   PLANIF - MODO ESCURO DO CALENDÁRIO
+========================================================= */
+
+html[data-tema="escuro"] {
+    --cal-fundo: #181e1a;
+    --cal-linha: #46534a;
+    --cal-verde: #397b43;
+    --cal-verde-escuro: #2d6536;
+    --cal-botao: #398447;
+    --cal-pilula-clara: #293c2e;
+    --cal-pilula-media: #365b3c;
+    --cal-hover: #29382d;
+    --cal-tarefa: #e0ad37;
+    --cal-tarefa-texto: #251c08;
+}
+
+/* Fundo principal */
+html[data-tema="escuro"] .main:has(> .cal),
+html[data-tema="escuro"] .cal {
+    background: var(--cal-fundo);
+    color: #edf3ee;
+}
+
+/* Título do calendário */
+html[data-tema="escuro"] .cal__titulo {
+    color: #f1f5f2;
+}
+
+/* Subtítulo e informações de data */
+html[data-tema="escuro"] .cal__subtitulo {
+    color: #c2cec5;
+}
+
+/* Texto "Navegar:" */
+html[data-tema="escuro"] .cal__navegar-rotulo {
+    color: #edf3ee;
+}
+
+/* Botões de navegação */
+html[data-tema="escuro"] .nav-btn,
+html[data-tema="escuro"] .hoje-btn {
+    background: #293c2e;
+    color: #edf3ee;
+}
+
+html[data-tema="escuro"] .nav-btn:hover,
+html[data-tema="escuro"] .hoje-btn:hover {
+    background: #3b6042;
+}
+
+/* Navegação entre mês, semana e dia */
+html[data-tema="escuro"] .seg {
+    background: #293c2e;
+}
+
+html[data-tema="escuro"] .seg__btn {
+    background: #293c2e;
+    color: #e5eee7;
+}
+
+html[data-tema="escuro"] .seg__btn:hover {
+    background: #3b6042;
+}
+
+html[data-tema="escuro"] .seg__btn.is-ativo {
+    background: #438a50;
+    color: #ffffff;
+}
+
+/* Grade do calendário */
+html[data-tema="escuro"] .grade {
+    background: var(--cal-linha);
+    border-color: var(--cal-linha);
+}
+
+/* Células */
+html[data-tema="escuro"] .cel {
+    background: #202822;
+    color: #e8eee9;
+}
+
+/* Cabeçalho dos dias */
+html[data-tema="escuro"] .cel--cab {
+    background: #293c2e;
+    color: #ffffff;
+}
+
+html[data-tema="escuro"] .cel--cab small {
+    color: #c5d4c8;
+}
+
+/* Destaque do dia atual */
+html[data-tema="escuro"] .cel--hoje {
+    background: #304b35;
+}
+
+/* Horários */
+html[data-tema="escuro"] .cel--hora {
+    background: #26322a;
+    color: #e4ece6;
+}
+
+/* Espaços dos compromissos */
+html[data-tema="escuro"] .cel--slot:hover,
+html[data-tema="escuro"] .cel--mes:hover {
+    background: #304334;
+}
+
+/* Dias que não pertencem ao mês atual */
+html[data-tema="escuro"] .cel--fora {
+    opacity: 0.45;
+}
+
+/* Números dos dias */
+html[data-tema="escuro"] .dia-num {
+    color: #e8eee9;
+}
+
+html[data-tema="escuro"] .cel--hoje-mes .dia-num {
+    background: #438a50;
+    color: #ffffff;
+}
+
+/* Eventos */
+html[data-tema="escuro"] .evento {
+    background: #397b43;
+    color: #ffffff;
+}
+
+html[data-tema="escuro"] .evento:hover {
+    background: #4b9657;
+}
+
+/* Tarefas */
+html[data-tema="escuro"] .evento--tarefa {
+    background: #e0ad37;
+    color: #251c08;
+}
+
+html[data-tema="escuro"] .evento--tarefa:hover {
+    background: #f0c456;
+}
+
+/* Botão de mais eventos */
+html[data-tema="escuro"] .mais {
+    color: #a8e6b0;
+}
+
+/* Janela de cadastro e edição */
+html[data-tema="escuro"] .modal {
+    background: #222b25;
+    color: #edf3ee;
+}
+
+html[data-tema="escuro"] .modal__titulo {
+    color: #ffffff;
+}
+
+/* Rótulos dos campos */
+html[data-tema="escuro"] .campo label,
+html[data-tema="escuro"] .campo legend {
+    color: #e8eee9;
+}
+
+/* Campos de preenchimento */
+html[data-tema="escuro"] .campo input[type="text"],
+html[data-tema="escuro"] .campo input[type="date"],
+html[data-tema="escuro"] .campo select {
+    background: #303b33;
+    color: #ffffff;
+    border-color: #627568;
+}
+
+/* Opções dos campos de seleção */
+html[data-tema="escuro"] .campo select option {
+    background: #303b33;
+    color: #ffffff;
+}
+
+/* Foco nos campos */
+html[data-tema="escuro"] .campo input:focus,
+html[data-tema="escuro"] .campo select:focus {
+    border-color: #75c982;
+    outline-color: #75c982;
+}
+
+/* Botão neutro da janela */
+html[data-tema="escuro"] .btn--neutro {
+    background: #35473a;
+    color: #edf3ee;
+}
+
+html[data-tema="escuro"] .btn--neutro:hover {
+    background: #45614a;
+}
+
+/* Botão de exclusão */
+html[data-tema="escuro"] .btn--perigo {
+    color: #ff9999;
+}
+
+html[data-tema="escuro"] .btn--perigo:hover {
+    background: #512e2e;
+}
+
+/* Melhor visibilidade do foco pelo teclado */
+html[data-tema="escuro"] .cal button:focus-visible,
+html[data-tema="escuro"] .cal a:focus-visible {
+    outline: 2px solid #91d99b;
+    outline-offset: 3px;
+}
