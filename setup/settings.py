@@ -140,6 +140,9 @@ STATICFILES_DIRS = [
 
 EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 
+PASSWORD_RESET_TIMEOUT = 3600  # o link expira em 1 hora (o padrão é 3 dias)
+DEFAULT_FROM_EMAIL = 'PLANIF <nao-responda@planif.local>'
+
 AUTH_USER_MODEL = 'usuarios.Usuario'
 
 LOGIN_URL = 'login'
