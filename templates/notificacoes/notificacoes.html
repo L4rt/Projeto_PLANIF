@@ -1,9 +1,39 @@
-{% extends "base.html" %} 
+{% extends "base.html" %}
+{% load static %}
 
-{% block title %} 
-    Minhas Notificações | PLANIF 
-{% endblock %} 
+{% block title %}Notificações | PLANIF{% endblock %}
 
-{% block content %} 
-    <h2>Notificações</h2> <p>Bem-vindo ao sistema PLANIF!</p> 
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'css/agenda.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="comp comp--form">
+  <h1>Notificações</h1>
+
+  {% for mensagem in messages %}
+    <p class="msg msg--ok" role="status">{{ mensagem }}</p>
+  {% endfor %}
+
+  <form method="post" class="formulario" novalidate>
+    {% csrf_token %}
+
+    <div class="campo">
+      <label for="{{ form.ativa.id_for_label }}">{{ form.ativa.label }}</label>
+      {{ form.ativa }}
+    </div>
+
+    <div class="campo">
+      <label for="{{ form.antecedencia.id_for_label }}">{{ form.antecedencia.label }}</label>
+      {{ form.antecedencia }}
+      {% for erro in form.antecedencia.errors %}
+        <span class="erro">{{ erro }}</span>
+      {% endfor %}
+    </div>
+
+    <div class="formulario__acoes">
+      <button type="submit" class="btn btn--principal">Salvar preferências</button>
+    </div>
+  </form>
+</section>
 {% endblock %}

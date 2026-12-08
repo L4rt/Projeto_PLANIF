@@ -17,4 +17,3 @@ class NotificacaoAdmin(admin.ModelAdmin):
 admin.site.register(ConfiguracaoNotificacao, ConfiguracaoNotificacaoAdmin)
 admin.site.register(Notificacao, NotificacaoAdmin)
 
-EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'

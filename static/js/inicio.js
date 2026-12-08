@@ -11,8 +11,6 @@
   "use strict";
 
   /* ---------- Configurações ---------- */
-  var CARREGAR_EXEMPLO = true; // coloque false para começar sem o evento de exemplo
-  var CHAVE_STORAGE = "planif:eventos";
 
   var HORARIOS = [
     "7:00 - 8:30",
@@ -106,33 +104,18 @@
      >>> Para usar o banco de dados do Django, substitua estas duas
      funções por chamadas fetch() às suas views (GET para listar,
      POST/PUT/DELETE para salvar). O resto do código não muda. */
-  function criarExemplo() {
-    var terca = somarDias(inicioSemana(new Date()), 1);
-    return [{
-      id: "exemplo1",
-      titulo: "Reunião Projeto",
-      tipo: "evento",
-      data: paraChave(terca),
-      slot: 4
-    }];
-  }
-
-    function carregarEventos() {
-    var dados = document.getElementById("dados-compromissos");
+  /* ---------- Dados entregues pelo Django ---------- */
+  function carregarEventos() {
+    var tag = document.getElementById("dados-compromissos");
     try {
-      return JSON.parse(dados.textContent);
+      return tag ? JSON.parse(tag.textContent) : [];
     } catch (erro) {
       return [];
     }
   }
 
-  function salvarEventos() {
-    try {
-      window.localStorage.setItem(CHAVE_STORAGE, JSON.stringify(eventos));
-    } catch (erro) {
-      /* sem armazenamento disponível: os dados valem só até recarregar a página */
-    }
-  }
+  // Provisória: some na Parte B (evita erro ao salvar enquanto isso)
+  function salvarEventos() {}
 
   /* ---------- Estado ---------- */
   var eventos = carregarEventos();

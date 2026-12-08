@@ -55,9 +55,12 @@
 
 </section>
 
+{{ compromissos|json_script:"dados-compromissos" }}
+
 <!-- ===== JANELA: novo / editar evento ou tarefa ===== -->
 <dialog class="modal" id="modalEvento" aria-labelledby="modalTitulo">
   <form class="modal__form" id="formEvento">
+    {% csrf_token %}
     <h2 class="modal__titulo" id="modalTitulo">Novo evento ou tarefa</h2>
 
     <div class="campo">
