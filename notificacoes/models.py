@@ -65,6 +65,9 @@ class Notificacao(models.Model):
         choices=Status.choices,
         default=Status.PENDENTE,
     )
+    
+    # Se o usuário já viu o lembrete dentro do sistema (sino)
+    lida = models.BooleanField(default=False)
 
     class Meta:
         verbose_name = 'Notificação'

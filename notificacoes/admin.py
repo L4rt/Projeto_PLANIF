@@ -9,8 +9,8 @@ class ConfiguracaoNotificacaoAdmin(admin.ModelAdmin):
 
 
 class NotificacaoAdmin(admin.ModelAdmin):
-    list_display = ('mensagem', 'compromisso', 'data_envio', 'status')
-    list_filter = ('status',)
+    list_display = ('mensagem', 'compromisso', 'data_envio', 'status', 'lida')
+    list_filter = ('status', 'lida')
     search_fields = ('mensagem',)
 
 

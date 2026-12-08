@@ -58,3 +58,11 @@ def reagendar_usuario(usuario):
     for modelo in (Evento, Tarefa):
         for compromisso in modelo.objects.filter(usuario=usuario, data__gte=hoje):
             agendar_lembrete(compromisso)
+            
+            
+def vencidas_do_usuario(usuario):
+    """Lembretes do usuário cujo horário já chegou (os cancelados ficam de fora)."""
+    return Notificacao.objects.filter(
+        compromisso__usuario=usuario,
+        data_envio__lte=timezone.now(),
+    ).exclude(status=Notificacao.Status.CANCELADA)

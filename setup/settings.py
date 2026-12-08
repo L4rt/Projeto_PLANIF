@@ -73,6 +73,8 @@ TEMPLATES = [
                 'agenda.context_processors.tarefas_pendentes',
                 
                 'usuarios.context_processors.tema_usuario',
+                
+                'notificacoes.context_processors.notificacoes_nao_lidas',
             ],
         },
     },

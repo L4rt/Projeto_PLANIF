@@ -35,5 +35,22 @@
       <button type="submit" class="btn btn--principal">Salvar preferências</button>
     </div>
   </form>
+    <h2>Seus lembretes</h2>
+  {% if lembretes %}
+    <ul class="lembretes">
+      {% for n in lembretes %}
+        <li class="lembrete{% if not n.lida %} lembrete--novo{% endif %}">
+          <span>{{ n.mensagem }}</span>
+          <small>{{ n.data_envio|date:"d/m/Y H:i" }}</small>
+        </li>
+      {% endfor %}
+    </ul>
+    <form method="post" action="{% url 'marcar_lidas' %}">
+      {% csrf_token %}
+      <button type="submit" class="btn btn--neutro">Marcar todas como lidas</button>
+    </form>
+  {% else %}
+    <p class="vazio">Você ainda não tem lembretes.</p>
+  {% endif %}
 </section>
 {% endblock %}

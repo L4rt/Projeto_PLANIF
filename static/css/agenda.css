@@ -57,3 +57,7 @@ html[data-tema="escuro"] .btn--neutro {
 html[data-tema="escuro"] .btn--neutro:hover {
     background: #405c47;
 }
+
+.lembretes { margin: 0 0 14px; }
+.lembrete { display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px; border-bottom: 1px solid var(--borda); }
+.lembrete--novo { font-weight: 700; border-left: 4px solid var(--verde-marca); }
