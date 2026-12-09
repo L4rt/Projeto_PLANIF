@@ -143,6 +143,17 @@ def novo_calendario(request):
         return redirect('inicio')
     return render(request, 'agenda/form.html',
                   {'form': form, 'titulo': 'Novo calendário'})
+
+@login_required
+def editar_calendario(request, pk):
+    calendario = get_object_or_404(Calendario, pk=pk, usuario=request.user)
+    form = CalendarioForm(request.POST or None, instance=calendario, usuario=request.user)
+    if form.is_valid():
+        form.save()
+        messages.success(request, 'Nome do calendário atualizado.')
+        return redirect('inicio')
+    return render(request, 'agenda/form.html',
+                  {'form': form, 'titulo': 'Editar nome do calendário'})
     
 @login_required
 def excluir_calendario(request, pk):

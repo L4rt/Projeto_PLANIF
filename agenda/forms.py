@@ -54,6 +54,10 @@ class CalendarioForm(forms.ModelForm):
 
     def clean_nome(self):
         nome = self.cleaned_data['nome'].strip()
-        if Calendario.objects.filter(usuario=self.usuario, nome__iexact=nome).exists():
+        repetidos = Calendario.objects.filter(usuario=self.usuario, nome__iexact=nome)
+        if self.instance.pk:
+            repetidos = repetidos.exclude(pk=self.instance.pk)
+        if repetidos.exists():
             raise forms.ValidationError('Você já tem um calendário com esse nome.')
         return nome
+    

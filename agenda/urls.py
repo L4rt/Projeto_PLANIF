@@ -11,4 +11,5 @@ urlpatterns = [
     path('tarefas/<int:pk>/concluir/', views.concluir, name="concluir"),
     path('calendarios/novo/', views.novo_calendario, name="novo_calendario"),
     path('calendarios/<int:pk>/excluir/',views.excluir_calendario,name='excluir_calendario'),
+    path('calendarios/<int:pk>/editar/', views.editar_calendario, name='editar_calendario'),
 ]

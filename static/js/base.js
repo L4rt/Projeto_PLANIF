@@ -106,6 +106,32 @@
 
   }
 
+    // ---------- Menu de três pontinhos dos calendários ----------
+  var botoesMenuCalendario = document.querySelectorAll(".calendario-menu__btn");
+
+  function fecharMenusCalendario(exceto) {
+    botoesMenuCalendario.forEach(function (botao) {
+      if (botao === exceto) return;
+      botao.setAttribute("aria-expanded", "false");
+      botao.nextElementSibling.hidden = true;
+    });
+  }
+
+  botoesMenuCalendario.forEach(function (botao) {
+    botao.addEventListener("click", function (evento) {
+      evento.stopPropagation();
+      var lista = botao.nextElementSibling;
+      var abrir = lista.hidden;
+      fecharMenusCalendario(botao);
+      lista.hidden = !abrir;
+      botao.setAttribute("aria-expanded", abrir ? "true" : "false");
+    });
+  });
+
+  document.addEventListener("click", function () { fecharMenusCalendario(null); });
+  document.addEventListener("keydown", function (evento) {
+    if (evento.key === "Escape") fecharMenusCalendario(null);
+  });
 
   if (!botaoMenu || !sidebar || !overlay) {
     return;
