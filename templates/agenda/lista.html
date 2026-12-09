@@ -19,10 +19,10 @@
 
   {% for m in messages %}<p class="msg msg--ok" role="status">{{ m }}</p>{% endfor %}
 
-  {% if filtrando %}
+    {% if filtrando %}
   <p class="msg msg--info" role="status">
-    Resultados{% if busca %} para <strong>"{{ busca }}"</strong>{% endif %} no calendário <strong>{{
-      calendario_ativo.nome }}</strong>.
+    Resultados{% if busca %} para <strong>"{{ busca }}"</strong>{% endif %} no calendário
+    <strong>{{ calendario_ativo.nome }}</strong>.
     <a href="{% url 'lista' %}">Limpar pesquisa</a>
   </p>
   {% endif %}
@@ -63,7 +63,7 @@
 
   <p class="vazio">{% if filtrando %}Nenhum evento encontrado.{% else %}Nenhum evento cadastrado.{% endif %}</p>
   <p class="vazio">{% if filtrando %}Nenhuma tarefa encontrada.{% else %}Nenhuma tarefa cadastrada.{% endif %}</p>
-  
+
   <h2>Tarefas</h2>
   {% if tarefas %}
   <table class="tabela">
