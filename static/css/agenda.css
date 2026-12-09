@@ -67,3 +67,7 @@ html[data-tema="escuro"] .btn--neutro:hover {
 .campo--check input { width: auto; }
 .lembrete__info { display: flex; flex-direction: column; gap: 2px; }
 .lembrete__info small { color: var(--texto-secundario); }
+
+.msg--info { background: #e8f1fb; color: #17497d; }
+.msg--info a { color: inherit; font-weight: 600; margin-left: 6px; }
+html[data-tema="escuro"] .msg--info { background: #1f3347; color: #cfe4fa; }

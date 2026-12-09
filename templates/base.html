@@ -41,6 +41,63 @@
       </a>
     </div>
 
+    <form class="busca" role="search" method="get" action="{% url 'lista' %}">
+      <div class="busca__campo">
+        <input class="busca__input" type="search" name="q" value="{{ request.GET.q }}"
+          placeholder="Pesquisar eventos e tarefas" aria-label="Pesquisar eventos e tarefas">
+        <button type="submit" class="busca__enviar" aria-label="Pesquisar">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M20 20l-3.5-3.5"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="busca__filtros-area">
+        <button type="button" id="buscaFiltrosBtn" aria-expanded="false" aria-controls="buscaFiltros"
+          class="busca__filtros-btn{% if request.GET.periodo and request.GET.periodo != 'todos' or request.GET.tipo and request.GET.tipo != 'todos' %} busca__filtros-btn--ativo{% endif %}">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 5h18l-7 8v6l-4-2v-4L3 5z"></path>
+          </svg>
+          <span>Filtros</span>
+        </button>
+
+        <div class="busca__painel" id="buscaFiltros" hidden>
+          <label for="buscaPeriodo">Período</label>
+          <select id="buscaPeriodo" name="periodo">
+            <option value="todos">Qualquer período</option>
+            <option value="hoje" {% if request.GET.periodo == 'hoje' %} selected{% endif %}>Hoje</option>
+            <option value="semana" {% if request.GET.periodo == 'semana' %} selected{% endif %}>Esta semana</option>
+            <option value="mes" {% if request.GET.periodo == 'mes' %} selected{% endif %}>Este mês</option>
+            <option value="ano" {% if request.GET.periodo == 'ano' %} selected{% endif %}>Este ano</option>
+            <option value="proximos7" {% if request.GET.periodo == 'proximos7' %} selected{% endif %}>Próximos 7 dias
+            </option>
+            <option value="proximos30" {% if request.GET.periodo == 'proximos30' %} selected{% endif %}>Próximos 30 dias
+            </option>
+            <option value="ultima_semana" {% if request.GET.periodo == 'ultima_semana' %} selected{% endif %}>Última
+              semana</option>
+            <option value="ultimo_mes" {% if request.GET.periodo == 'ultimo_mes' %} selected{% endif %}>Último mês
+            </option>
+            <option value="ultimos3" {% if request.GET.periodo == 'ultimos3' %} selected{% endif %}>Últimos 3 meses
+            </option>
+            <option value="ultimo_ano" {% if request.GET.periodo == 'ultimo_ano' %} selected{% endif %}>Último ano
+            </option>
+          </select>
+
+          <label for="buscaTipo">Tipo</label>
+          <select id="buscaTipo" name="tipo">
+            <option value="todos">Eventos e tarefas</option>
+            <option value="evento" {% if request.GET.tipo == 'evento' %} selected{% endif %}>Só eventos</option>
+            <option value="tarefa" {% if request.GET.tipo == 'tarefa' %} selected{% endif %}>Só tarefas</option>
+          </select>
+
+          <a class="busca__limpar" href="{% url 'lista' %}">Limpar filtros</a>
+        </div>
+      </div>
+    </form>
+
     <div class="topbar__right">
 
       <a class="notifications" href="{% url 'notificacoes' %}" aria-label="Notificações">
@@ -54,8 +111,8 @@
         {% endif %}
       </a>
 
-      <div class="profile"> 
-        
+      <div class="profile">
+
         <form method="post" action="{% url 'logout' %}" class="logout">
           {% csrf_token %}
           <span class="logout__nome">{{ request.user.nome }}</span>
@@ -88,8 +145,7 @@
           {% for c in calendarios %}
           <li class="calendario-linha">
 
-            <a class="calendario-item{% if c.pk == calendario_ativo.pk %} is-ativo{% endif %}"
-              href="{% url 'inicio' %}?cal={{ c.pk }}" {% if c.pk == calendario_ativo.pk %}aria-current="true" {% endif %}>
+            <a class="calendario-item{% if c.pk == calendario_ativo.pk %} is-ativo{% endif %}" href="{% url 'inicio' %}?cal={{ c.pk }}" {% if c.pk == calendario_ativo.pk %}aria-current="true" {% endif %}>
               {{ c.nome }}
             </a>
 
@@ -140,8 +196,7 @@
       </section>
 
 
-      <button class="tema-toggle" id="temaToggle" type="button" aria-label="Ativar modo escuro" aria-pressed="false"
-        data-url="{% url 'salvar_tema' %}">
+      <button class="tema-toggle" id="temaToggle" type="button" aria-label="Ativar modo escuro" aria-pressed="false" data-url="{% url 'salvar_tema' %}">
         <span class="tema-toggle__icone" id="temaIcone" aria-hidden="true">🌙</span>
         <span id="temaTexto">Modo escuro</span>
       </button>
@@ -166,8 +221,7 @@
         <div class="foto-modal__previa">
           <img id="fotoPrevia" alt="Prévia da foto" hidden>
         </div>
-        <input type="file" id="fotoArquivo" name="foto"
-               accept="image/png,image/jpeg,image/webp" required>
+        <input type="file" id="fotoArquivo" name="foto" accept="image/png,image/jpeg,image/webp" required>
         <p class="foto-modal__erro" id="fotoErro" role="alert" hidden></p>
         <div class="foto-modal__acoes">
           <button type="button" class="foto-modal__btn" id="fotoCancelar">Cancelar</button>

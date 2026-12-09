@@ -10,8 +10,11 @@ from .models import Calendario, Evento, Tarefa
 from .forms import CalendarioForm
 from .utils import calendario_ativo
 
-from datetime import time
+from datetime import time, timedelta
 from django.urls import reverse
+
+from django.db.models import Q
+from django.utils import timezone
 
 
 
@@ -64,23 +67,73 @@ def inicio(request):
 
     return render(request, 'agenda/inicio.html', {'compromissos': itens})
 
+PERIODOS_VALIDOS = ('todos', 'hoje', 'semana', 'mes', 'proximos7', 'proximos30',
+                    'ultima_semana', 'ultimo_mes', 'ultimos3', 'ultimo_ano', 'ano')
+
+
+def _intervalo(periodo):
+    """Devolve (data_inicial, data_final) do filtro, ou None para 'todos'."""
+    hoje = timezone.localdate()
+    if periodo == 'hoje':
+        return hoje, hoje
+    if periodo == 'semana':
+        inicio = hoje - timedelta(days=hoje.weekday())
+        return inicio, inicio + timedelta(days=6)
+    if periodo == 'mes':
+        inicio = hoje.replace(day=1)
+        fim = (inicio + timedelta(days=32)).replace(day=1) - timedelta(days=1)
+        return inicio, fim
+    if periodo == 'proximos7':
+        return hoje, hoje + timedelta(days=7)
+    if periodo == 'proximos30':
+        return hoje, hoje + timedelta(days=30)
+    if periodo == 'ultima_semana':
+        return hoje - timedelta(days=7), hoje
+    if periodo == 'ultimo_mes':
+        return hoje - timedelta(days=30), hoje
+    if periodo == 'ultimos3':
+        return hoje - timedelta(days=90), hoje
+    if periodo == 'ultimo_ano':
+        return hoje - timedelta(days=365), hoje
+    if periodo == 'ano':
+        return hoje.replace(month=1, day=1), hoje.replace(month=12, day=31)
+    return None
 
 @login_required
 def lista(request):
     # RN01: cada usuário vê apenas os seus compromissos
     cal = calendario_ativo(request)
 
-    contexto = {
-        'eventos': Evento.objects.filter(
-            usuario=request.user,
-            calendario=cal
-        ),
-        'tarefas': Tarefa.objects.filter(
-            usuario=request.user,
-            calendario=cal
-        ),
-    }
+    busca = request.GET.get('q', '').strip()
+    periodo = request.GET.get('periodo', 'todos')
+    tipo = request.GET.get('tipo', 'todos')
+    if periodo not in PERIODOS_VALIDOS:
+        periodo = 'todos'
+    if tipo not in ('evento', 'tarefa'):
+        tipo = 'todos'
+    intervalo = _intervalo(periodo)
 
+    def filtrar(modelo):
+        consulta = modelo.objects.filter(usuario=request.user, calendario=cal)
+        if busca:
+            consulta = consulta.filter(
+                Q(titulo__icontains=busca) | Q(descricao__icontains=busca)
+            )
+        if intervalo:
+            consulta = consulta.filter(data__range=intervalo)
+        return consulta
+
+    mostrar_eventos = tipo in ('todos', 'evento')
+    mostrar_tarefas = tipo in ('todos', 'tarefa')
+
+    contexto = {
+        'eventos': filtrar(Evento) if mostrar_eventos else Evento.objects.none(),
+        'tarefas': filtrar(Tarefa) if mostrar_tarefas else Tarefa.objects.none(),
+        'mostrar_eventos': mostrar_eventos,
+        'mostrar_tarefas': mostrar_tarefas,
+        'busca': busca,
+        'filtrando': bool(busca) or periodo != 'todos' or tipo != 'todos',
+    }
     return render(request, 'agenda/lista.html', contexto)
 
 @login_required

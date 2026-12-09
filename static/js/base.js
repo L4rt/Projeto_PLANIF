@@ -226,6 +226,32 @@
     });
   }
 
+    // ---------- Barra de pesquisa: painel de filtros ----------
+  var botaoFiltros = document.getElementById("buscaFiltrosBtn");
+  var painelFiltros = document.getElementById("buscaFiltros");
+
+  var fecharFiltros = function () {
+    if (!painelFiltros) return;
+    painelFiltros.hidden = true;
+    botaoFiltros.setAttribute("aria-expanded", "false");
+  };
+
+  if (botaoFiltros && painelFiltros) {
+    botaoFiltros.addEventListener("click", function (evento) {
+      evento.stopPropagation();
+      var abrir = painelFiltros.hidden;
+      painelFiltros.hidden = !abrir;
+      botaoFiltros.setAttribute("aria-expanded", abrir ? "true" : "false");
+    });
+    painelFiltros.addEventListener("click", function (evento) {
+      evento.stopPropagation();
+    });
+    document.addEventListener("click", fecharFiltros);
+    document.addEventListener("keydown", function (evento) {
+      if (evento.key === "Escape") fecharFiltros();
+    });
+  }
+
   if (!botaoMenu || !sidebar || !overlay) {
     return;
   }

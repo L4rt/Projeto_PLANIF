@@ -4,7 +4,7 @@
 {% block title %}Compromissos | PLANIF{% endblock %}
 
 {% block extra_css %}
-  <link rel="stylesheet" href="{% static 'css/agenda.css' %}">
+<link rel="stylesheet" href="{% static 'css/agenda.css' %}">
 {% endblock %}
 
 {% block content %}
@@ -19,11 +19,28 @@
 
   {% for m in messages %}<p class="msg msg--ok" role="status">{{ m }}</p>{% endfor %}
 
+  {% if filtrando %}
+  <p class="msg msg--info" role="status">
+    Resultados{% if busca %} para <strong>"{{ busca }}"</strong>{% endif %} no calendário <strong>{{
+      calendario_ativo.nome }}</strong>.
+    <a href="{% url 'lista' %}">Limpar pesquisa</a>
+  </p>
+  {% endif %}
+
+  <p class="vazio">{% if filtrando %}Nenhum evento encontrado.{% else %}Nenhum evento cadastrado.{% endif %}</p>
+  <p class="vazio">{% if filtrando %}Nenhuma tarefa encontrada.{% else %}Nenhuma tarefa cadastrada.{% endif %}</p>
+
   <h2>Eventos</h2>
   {% if eventos %}
   <table class="tabela">
     <thead>
-      <tr><th>Título</th><th>Data</th><th>Horário</th><th>Prioridade</th><th>Ações</th></tr>
+      <tr>
+        <th>Título</th>
+        <th>Data</th>
+        <th>Horário</th>
+        <th>Prioridade</th>
+        <th>Ações</th>
+      </tr>
     </thead>
     <tbody>
       {% for e in eventos %}
@@ -44,11 +61,21 @@
   <p class="vazio">Nenhum evento cadastrado.</p>
   {% endif %}
 
+  <p class="vazio">{% if filtrando %}Nenhum evento encontrado.{% else %}Nenhum evento cadastrado.{% endif %}</p>
+  <p class="vazio">{% if filtrando %}Nenhuma tarefa encontrada.{% else %}Nenhuma tarefa cadastrada.{% endif %}</p>
+  
   <h2>Tarefas</h2>
   {% if tarefas %}
   <table class="tabela">
     <thead>
-      <tr><th>Título</th><th>Data</th><th>Horário</th><th>Prioridade</th><th>Situação</th><th>Ações</th></tr>
+      <tr>
+        <th>Título</th>
+        <th>Data</th>
+        <th>Horário</th>
+        <th>Prioridade</th>
+        <th>Situação</th>
+        <th>Ações</th>
+      </tr>
     </thead>
     <tbody>
       {% for t in tarefas %}
