@@ -451,28 +451,29 @@ ul {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-
-    padding: 10px 16px;
-    min-height: 38px;
-
+    gap: 10px;
+    padding: 8px 20px 8px 10px;
+    min-height: 44px;
     border: 1px solid var(--borda);
-    border-radius: 8px;
-
+    border-radius: 999px;
     background: var(--fundo);
     color: var(--texto);
-
     font-family: inherit;
     font-size: 14px;
     font-weight: 600;
-
     cursor: pointer;
-    transition: background 0.2s, color 0.2s;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    transition: transform 0.2s, box-shadow 0.2s, background 0.3s,
+                color 0.3s, border-color 0.3s;
 }
 
 #temaToggle:hover {
-    filter: brightness(0.92);
+    transform: translateY(-1px);
+    border-color: var(--verde-marca);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
 }
+
+#temaToggle:active { transform: scale(0.97); }
 
 #temaToggle:focus-visible {
     outline: 2px solid var(--verde-marca);
@@ -480,7 +481,24 @@ ul {
 }
 
 #temaToggle .tema-toggle__icone {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #fff1b8;
     font-size: 16px;
+    transition: transform 0.4s, background 0.3s;
+}
+
+html[data-tema="escuro"] #temaToggle {
+    background: #203a20;
+    border-color: #3f5f3f;
+}
+
+html[data-tema="escuro"] #temaToggle .tema-toggle__icone {
+    background: #2b3f5c;
+    transform: rotate(360deg);
 }
 
 
