@@ -15,7 +15,7 @@
     {% csrf_token %}
 
     {% for campo in form %}
-    <div class="campo">
+    <div class="campo{% if campo.name == 'notificar' %} campo--check{% endif %}" data-campo="{{ campo.name }}">
       <label for="{{ campo.id_for_label }}">{{ campo.label }}</label>
       {{ campo }}
       {% for erro in campo.errors %}<span class="erro" role="alert">{{ erro }}</span>{% endfor %}
@@ -28,4 +28,17 @@
     </div>
   </form>
 </section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+(function () {
+  var caixa = document.getElementById('id_notificar');
+  var campo = document.querySelector('[data-campo="antecedencia_notificacao"]');
+  if (!caixa || !campo) return;
+  function atualizar() { campo.hidden = !caixa.checked; }
+  caixa.addEventListener('change', atualizar);
+  atualizar();
+})();
+</script>
 {% endblock %}

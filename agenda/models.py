@@ -2,6 +2,21 @@ from django.conf import settings
 from django.db import models
 from django.utils import timezone
 
+ANTECEDENCIAS = [
+    (5, '5 minutos antes'),
+    (10, '10 minutos antes'),
+    (15, '15 minutos antes'),
+    (30, '30 minutos antes'),
+    (60, '1 hora antes'),
+    (120, '2 horas antes'),
+    (180, '3 horas antes'),
+    (360, '6 horas antes'),
+    (720, '12 horas antes'),
+    (1440, '1 dia antes'),
+    (2880, '2 dias antes'),
+    (10080, '1 semana antes'),
+]
+
 class Calendario(models.Model):
     usuario = models.ForeignKey(
         settings.AUTH_USER_MODEL,
@@ -51,6 +66,11 @@ class Compromisso(models.Model):
         choices=Prioridade.choices,
         default=Prioridade.MEDIA,
     )
+    notificar = models.BooleanField(default=False)
+    antecedencia_notificacao = models.PositiveIntegerField(
+        choices=ANTECEDENCIAS,
+        null=True, blank=True,
+    )    
 
     class Meta:
         ordering = ['data', 'horario']

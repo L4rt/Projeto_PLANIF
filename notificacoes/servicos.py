@@ -17,16 +17,13 @@ def _config_do_usuario(usuario):
 
 
 def agendar_lembrete(compromisso):
-    """Recria o lembrete pendente de um compromisso, conforme as preferências do dono."""
+    """Recria o lembrete pendente de um compromisso, conforme o que o usuário escolheu nele."""
 
     # 1) Descarta lembretes pendentes antigos (o horário pode ter mudado).
-    #    Os já enviados ficam como histórico.
     compromisso.notificacoes.filter(status=Notificacao.Status.PENDENTE).delete()
 
-    config = _config_do_usuario(compromisso.usuario)
-
     # 2) Casos em que não há o que agendar
-    if not config.ativa:
+    if not compromisso.notificar or not compromisso.antecedencia_notificacao:
         return None
     if getattr(compromisso, 'concluida', False):   # tarefa já concluída
         return None
@@ -38,8 +35,13 @@ def agendar_lembrete(compromisso):
     if inicio <= agora:                            # compromisso já começou
         return None
 
+    config = _config_do_usuario(compromisso.usuario)
+
     # 3) Se o aviso ideal já passou, mas o compromisso ainda não, avisa agora
-    data_envio = max(inicio - timedelta(minutes=config.antecedencia), agora)
+    data_envio = max(
+        inicio - timedelta(minutes=compromisso.antecedencia_notificacao),
+        agora,
+    )
 
     return Notificacao.objects.create(
         compromisso=compromisso,
@@ -60,9 +62,20 @@ def reagendar_usuario(usuario):
             agendar_lembrete(compromisso)
             
             
-def vencidas_do_usuario(usuario):
-    """Lembretes do usuário cujo horário já chegou (os cancelados ficam de fora)."""
-    return Notificacao.objects.filter(
+def vencidas_do_usuario(usuario, calendario=None):
+    """Lembretes cujo horário já chegou (os cancelados ficam de fora)."""
+    consulta = Notificacao.objects.filter(
         compromisso__usuario=usuario,
         data_envio__lte=timezone.now(),
     ).exclude(status=Notificacao.Status.CANCELADA)
+    if calendario is not None:
+        consulta = consulta.filter(compromisso__calendario=calendario)
+    return consulta
+
+
+def lembretes_do_calendario(usuario, calendario):
+    """Todos os lembretes (já chegaram ou ainda vão chegar) de um calendário."""
+    return Notificacao.objects.filter(
+        compromisso__usuario=usuario,
+        compromisso__calendario=calendario,
+    ).exclude(status=Notificacao.Status.CANCELADA).select_related('compromisso')

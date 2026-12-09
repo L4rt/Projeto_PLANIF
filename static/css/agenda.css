@@ -61,3 +61,9 @@ html[data-tema="escuro"] .btn--neutro:hover {
 .lembretes { margin: 0 0 14px; }
 .lembrete { display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px; border-bottom: 1px solid var(--borda); }
 .lembrete--novo { font-weight: 700; border-left: 4px solid var(--verde-marca); }
+
+.campo[hidden] { display: none; }
+.campo--check { flex-direction: row-reverse; justify-content: flex-end; align-items: center; gap: 8px; }
+.campo--check input { width: auto; }
+.lembrete__info { display: flex; flex-direction: column; gap: 2px; }
+.lembrete__info small { color: var(--texto-secundario); }

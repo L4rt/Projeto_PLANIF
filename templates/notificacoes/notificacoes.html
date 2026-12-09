@@ -10,38 +10,21 @@
 {% block content %}
 <section class="comp comp--form">
   <h1>Notificações</h1>
+  <p>Calendário: <strong>{{ calendario_ativo.nome }}</strong></p>
 
-  {% for mensagem in messages %}
-    <p class="msg msg--ok" role="status">{{ mensagem }}</p>
-  {% endfor %}
-
-  <form method="post" class="formulario" novalidate>
-    {% csrf_token %}
-
-    <div class="campo">
-      <label for="{{ form.ativa.id_for_label }}">{{ form.ativa.label }}</label>
-      {{ form.ativa }}
-    </div>
-
-    <div class="campo">
-      <label for="{{ form.antecedencia.id_for_label }}">{{ form.antecedencia.label }}</label>
-      {{ form.antecedencia }}
-      {% for erro in form.antecedencia.errors %}
-        <span class="erro">{{ erro }}</span>
-      {% endfor %}
-    </div>
-
-    <div class="formulario__acoes">
-      <button type="submit" class="btn btn--principal">Salvar preferências</button>
-    </div>
-  </form>
-    <h2>Seus lembretes</h2>
+  <h2>Seus lembretes</h2>
   {% if lembretes %}
     <ul class="lembretes">
       {% for n in lembretes %}
-        <li class="lembrete{% if not n.lida %} lembrete--novo{% endif %}">
-          <span>{{ n.mensagem }}</span>
-          <small>{{ n.data_envio|date:"d/m/Y H:i" }}</small>
+        <li class="lembrete{% if n.data_envio <= agora and not n.lida %} lembrete--novo{% endif %}">
+          <span class="lembrete__info">
+            <span>{{ n.compromisso.titulo }}</span>
+            <small>
+              {{ n.compromisso.data|date:"d/m/Y" }} às {{ n.compromisso.horario|time:"H:i" }}
+              · {{ n.compromisso.get_antecedencia_notificacao_display }}
+            </small>
+          </span>
+          <small>Aviso em {{ n.data_envio|date:"d/m/Y H:i" }}</small>
         </li>
       {% endfor %}
     </ul>
@@ -50,7 +33,7 @@
       <button type="submit" class="btn btn--neutro">Marcar todas como lidas</button>
     </form>
   {% else %}
-    <p class="vazio">Você ainda não tem lembretes.</p>
+    <p class="vazio">Nenhum lembrete neste calendário.</p>
   {% endif %}
 </section>
 {% endblock %}
