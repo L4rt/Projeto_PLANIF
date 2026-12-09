@@ -86,27 +86,27 @@
         credentials: "same-origin"
       })
 
-      .then(function (resposta) {
-        if (!resposta.ok) {
-          throw new Error("Não foi possível salvar o tema.");
-        }
+        .then(function (resposta) {
+          if (!resposta.ok) {
+            throw new Error("Não foi possível salvar o tema.");
+          }
 
-        return resposta.json();
-      })
+          return resposta.json();
+        })
 
-      .then(function (dados) {
-        console.log("Tema salvo:", dados.tema);
-      })
+        .then(function (dados) {
+          console.log("Tema salvo:", dados.tema);
+        })
 
-      .catch(function (erro) {
-        console.error("Erro ao salvar o tema:", erro);
-      });
+        .catch(function (erro) {
+          console.error("Erro ao salvar o tema:", erro);
+        });
 
     });
 
   }
 
-    // ---------- Menu de três pontinhos dos calendários ----------
+  // ---------- Menu de três pontinhos dos calendários ----------
   var botoesMenuCalendario = document.querySelectorAll(".calendario-menu__btn");
 
   function fecharMenusCalendario(exceto) {
@@ -133,17 +133,42 @@
     if (evento.key === "Escape") fecharMenusCalendario(null);
   });
 
-    // ---------- Foto de perfil ----------
+  // ---------- Foto de perfil ----------
+  // ---------- Aba do perfil e troca de foto ----------
   var avatarBtn = document.getElementById("avatarBtn");
-  var fotoModal = document.getElementById("fotoModal");
+  var perfilAba = document.getElementById("perfilAba");
 
-  if (avatarBtn && fotoModal) {
+  var fecharPerfil = function () {
+    if (!perfilAba) return;
+    perfilAba.hidden = true;
+    avatarBtn.setAttribute("aria-expanded", "false");
+  };
+
+  if (avatarBtn && perfilAba) {
+    avatarBtn.addEventListener("click", function (evento) {
+      evento.stopPropagation();
+      var abrir = perfilAba.hidden;
+      fecharFiltros();
+      perfilAba.hidden = !abrir;
+      avatarBtn.setAttribute("aria-expanded", abrir ? "true" : "false");
+    });
+    perfilAba.addEventListener("click", function (evento) {
+      evento.stopPropagation();
+    });
+    document.addEventListener("click", fecharPerfil);
+    document.addEventListener("keydown", function (evento) {
+      if (evento.key === "Escape") fecharPerfil();
+    });
+  }
+
+  var fotoModal = document.getElementById("fotoModal");
+  var perfilFotoBtn = document.getElementById("perfilFotoBtn");
+
+  if (perfilFotoBtn && fotoModal) {
     var fotoForm = document.getElementById("fotoForm");
     var fotoArquivo = document.getElementById("fotoArquivo");
     var fotoPrevia = document.getElementById("fotoPrevia");
     var fotoErro = document.getElementById("fotoErro");
-    var avatarImg = document.getElementById("avatarImg");
-    var avatarIcone = document.getElementById("avatarIcone");
 
     var mostrarErroFoto = function (mensagem) {
       fotoErro.textContent = mensagem;
@@ -151,6 +176,7 @@
     };
 
     var abrirFoto = function () {
+      fecharPerfil();
       fotoModal.hidden = false;
       fotoArquivo.focus();
     };
@@ -163,7 +189,7 @@
       avatarBtn.focus();
     };
 
-    avatarBtn.addEventListener("click", abrirFoto);
+    perfilFotoBtn.addEventListener("click", abrirFoto);
     document.getElementById("fotoCancelar").addEventListener("click", fecharFoto);
 
     fotoModal.addEventListener("click", function (evento) {
@@ -215,9 +241,15 @@
             mostrarErroFoto(res.dados.erro || "Não foi possível enviar a foto.");
             return;
           }
-          avatarImg.src = res.dados.url + "?v=" + Date.now();
-          avatarImg.hidden = false;
-          if (avatarIcone) avatarIcone.hidden = true;
+          var url = res.dados.url + "?v=" + Date.now();
+          ["avatarImg", "perfilImg"].forEach(function (id) {
+            var img = document.getElementById(id);
+            img.src = url;
+            img.hidden = false;
+          });
+          ["avatarIcone", "perfilIcone"].forEach(function (id) {
+            document.getElementById(id).hidden = true;
+          });
           fecharFoto();
         })
         .catch(function () {
@@ -226,7 +258,7 @@
     });
   }
 
-    // ---------- Barra de pesquisa: painel de filtros ----------
+  // ---------- Barra de pesquisa: painel de filtros ----------
   var botaoFiltros = document.getElementById("buscaFiltrosBtn");
   var painelFiltros = document.getElementById("buscaFiltros");
 
