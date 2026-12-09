@@ -27,6 +27,7 @@ urlpatterns = [
     path('', include('usuarios.urls')),
 ]
 
+urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
 # path('admin/', admin.site.urls),
 #     path('agenda/', include('agenda.urls')),
 #     path('notificacoes/', include('notificacoes.urls')),

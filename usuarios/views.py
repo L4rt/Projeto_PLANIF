@@ -9,7 +9,7 @@ from django.http import JsonResponse
 
 from notificacoes.models import ConfiguracaoNotificacao
 
-from .forms import CadastroForm
+from .forms import CadastroForm, FotoPerfilForm
 from .models import ConfiguracaoUsuario
 
 
@@ -87,3 +87,24 @@ def salvar_tema(request):
         'sucesso': True,
         'tema': tema
     })
+
+@login_required
+@require_POST
+def salvar_foto(request):
+    antiga = request.user.foto.name or None    # guardar antes de o form alterar o usuário
+    form = FotoPerfilForm(request.POST, request.FILES, instance=request.user)
+
+    if not request.FILES.get('foto') or not form.is_valid():
+        erros = form.errors.get('foto')
+        return JsonResponse(
+            {'erro': erros[0] if erros else 'Escolha uma imagem.'},
+            status=400
+        )
+
+    usuario = form.save()
+
+    # Apaga a foto anterior do disco
+    if antiga and antiga != usuario.foto.name:
+        usuario.foto.storage.delete(antiga)
+
+    return JsonResponse({'sucesso': True, 'url': usuario.foto.url})

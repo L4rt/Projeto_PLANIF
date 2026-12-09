@@ -34,3 +34,15 @@ class CadastroForm(UserCreationForm):
         if commit:
             usuario.save()
         return usuario
+
+class FotoPerfilForm(forms.ModelForm):
+    class Meta:
+        model = Usuario
+        fields = ['foto']
+        widgets = {'foto': forms.FileInput(attrs={'accept': 'image/*'})}
+
+    def clean_foto(self):
+        foto = self.cleaned_data.get('foto')
+        if foto and hasattr(foto, 'size') and foto.size > 2 * 1024 * 1024:
+            raise forms.ValidationError('A imagem deve ter no máximo 2 MB.')
+        return foto

@@ -30,4 +30,5 @@ urlpatterns = [
          name='password_reset_complete'),
 
     path('tema/salvar/',views.salvar_tema,name='salvar_tema'),
+    path('perfil/foto/', views.salvar_foto, name='salvar_foto'),
 ]

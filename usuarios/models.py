@@ -54,6 +54,8 @@ class Usuario(AbstractUser):
         default=TipoUsuario.ALUNO
     )
 
+    foto = models.ImageField(upload_to='fotos_perfil/', blank=True, null=True)
+
     USERNAME_FIELD = 'email'
     REQUIRED_FIELDS = ['nome']
 

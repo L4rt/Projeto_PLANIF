@@ -133,6 +133,99 @@
     if (evento.key === "Escape") fecharMenusCalendario(null);
   });
 
+    // ---------- Foto de perfil ----------
+  var avatarBtn = document.getElementById("avatarBtn");
+  var fotoModal = document.getElementById("fotoModal");
+
+  if (avatarBtn && fotoModal) {
+    var fotoForm = document.getElementById("fotoForm");
+    var fotoArquivo = document.getElementById("fotoArquivo");
+    var fotoPrevia = document.getElementById("fotoPrevia");
+    var fotoErro = document.getElementById("fotoErro");
+    var avatarImg = document.getElementById("avatarImg");
+    var avatarIcone = document.getElementById("avatarIcone");
+
+    var mostrarErroFoto = function (mensagem) {
+      fotoErro.textContent = mensagem;
+      fotoErro.hidden = false;
+    };
+
+    var abrirFoto = function () {
+      fotoModal.hidden = false;
+      fotoArquivo.focus();
+    };
+
+    var fecharFoto = function () {
+      fotoModal.hidden = true;
+      fotoForm.reset();
+      fotoPrevia.hidden = true;
+      fotoErro.hidden = true;
+      avatarBtn.focus();
+    };
+
+    avatarBtn.addEventListener("click", abrirFoto);
+    document.getElementById("fotoCancelar").addEventListener("click", fecharFoto);
+
+    fotoModal.addEventListener("click", function (evento) {
+      if (evento.target === fotoModal) fecharFoto();
+    });
+
+    document.addEventListener("keydown", function (evento) {
+      if (evento.key === "Escape" && !fotoModal.hidden) fecharFoto();
+    });
+
+    fotoArquivo.addEventListener("change", function () {
+      fotoErro.hidden = true;
+      var arquivo = fotoArquivo.files[0];
+
+      if (!arquivo) {
+        fotoPrevia.hidden = true;
+        return;
+      }
+      if (arquivo.size > 2 * 1024 * 1024) {
+        mostrarErroFoto("A imagem deve ter no máximo 2 MB.");
+        fotoArquivo.value = "";
+        fotoPrevia.hidden = true;
+        return;
+      }
+      fotoPrevia.src = URL.createObjectURL(arquivo);
+      fotoPrevia.hidden = false;
+    });
+
+    fotoForm.addEventListener("submit", function (evento) {
+      evento.preventDefault();
+
+      var csrf = document.querySelector(
+        '#csrfForm input[name="csrfmiddlewaretoken"]'
+      ).value;
+
+      fetch(fotoForm.action, {
+        method: "POST",
+        body: new FormData(fotoForm),
+        headers: { "X-CSRFToken": csrf },
+        credentials: "same-origin"
+      })
+        .then(function (resposta) {
+          return resposta.json().then(function (dados) {
+            return { ok: resposta.ok, dados: dados };
+          });
+        })
+        .then(function (res) {
+          if (!res.ok) {
+            mostrarErroFoto(res.dados.erro || "Não foi possível enviar a foto.");
+            return;
+          }
+          avatarImg.src = res.dados.url + "?v=" + Date.now();
+          avatarImg.hidden = false;
+          if (avatarIcone) avatarIcone.hidden = true;
+          fecharFoto();
+        })
+        .catch(function () {
+          mostrarErroFoto("Erro de conexão. Tente novamente.");
+        });
+    });
+  }
+
   if (!botaoMenu || !sidebar || !overlay) {
     return;
   }
