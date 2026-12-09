@@ -199,6 +199,7 @@ A configuração atual utiliza **SQLite**. O arquivo `db.sqlite3` é criado na r
 Execute:
 
 ```bash
+python manage.py makemigrations
 python manage.py migrate
 ```
 
